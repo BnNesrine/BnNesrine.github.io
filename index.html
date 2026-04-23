@@ -1,0 +1,826 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Nesrine Bendriss </title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Space+Mono:ital,wght@0,400;0,700;1,400&family=Syne:wght@400;600;800&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg: #0a0a0f;
+    --bg2: #111118;
+    --bg3: #16161f;
+    --accent: #7c6aff;
+    --accent2: #a78bfa;
+    --accent3: #38bdf8;
+    --text: #e8e6f0;
+    --muted: #7a7890;
+    --border: rgba(124, 106, 255, 0.15);
+    --border2: rgba(124, 106, 255, 0.3);
+    --mono: 'Space Mono', monospace;
+    --sans: 'Syne', sans-serif;
+  }
+
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    background: var(--bg);
+    color: var(--text);
+    font-family: var(--sans);
+    line-height: 1.6;
+    overflow-x: hidden;
+  }
+
+  body::before {
+    content: '';
+    position: fixed;
+    inset: 0;
+    background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.04'/%3E%3C/svg%3E");
+    pointer-events: none;
+    z-index: 0;
+    opacity: 0.5;
+  }
+
+  nav {
+    position: fixed;
+    top: 0; left: 0; right: 0;
+    z-index: 100;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 1.2rem 4rem;
+    background: rgba(10,10,15,0.85);
+    backdrop-filter: blur(12px);
+    border-bottom: 1px solid var(--border);
+  }
+
+  .nav-logo {
+    font-family: var(--mono);
+    font-size: 0.85rem;
+    color: var(--accent2);
+    letter-spacing: 0.05em;
+  }
+
+  .nav-logo span { color: var(--accent3); }
+
+  nav ul {
+    list-style: none;
+    display: flex;
+    gap: 2.5rem;
+  }
+
+  nav ul a {
+    font-family: var(--mono);
+    font-size: 0.75rem;
+    color: var(--muted);
+    text-decoration: none;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    transition: color 0.2s;
+  }
+
+  nav ul a:hover { color: var(--accent2); }
+
+  #hero {
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    padding: 8rem 4rem 4rem;
+    position: relative;
+  }
+
+  /* FIX 1 : suppression du :: before qui ajoutait // */
+  .hero-tag {
+    font-family: var(--mono);
+    font-size: 0.75rem;
+    color: var(--accent);
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    margin-bottom: 1.5rem;
+    opacity: 0;
+    animation: fadeUp 0.7s ease forwards 0.2s;
+  }
+
+  h1 {
+    font-family: var(--sans);
+    font-size: clamp(3rem, 8vw, 7rem);
+    font-weight: 800;
+    line-height: 1;
+    letter-spacing: -0.02em;
+    margin-bottom: 1.5rem;
+    opacity: 0;
+    animation: fadeUp 0.7s ease forwards 0.4s;
+  }
+
+  /* FIX 2 : .first et .last ont la même couleur pleine */
+  h1 .first { color: var(--text); display: block; }
+  h1 .last  { color: var(--text); display: block; }
+
+  .hero-sub {
+    font-family: var(--mono);
+    font-size: 1rem;
+    color: var(--muted);
+    max-width: 480px;
+    margin-bottom: 3rem;
+    opacity: 0;
+    animation: fadeUp 0.7s ease forwards 0.6s;
+  }
+
+  .hero-sub strong { color: var(--accent3); font-weight: 400; }
+
+  .hero-cta {
+    display: flex;
+    gap: 1rem;
+    flex-wrap: wrap;
+    opacity: 0;
+    animation: fadeUp 0.7s ease forwards 0.8s;
+  }
+
+  .btn {
+    font-family: var(--mono);
+    font-size: 0.8rem;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    text-decoration: none;
+    padding: 0.75rem 1.75rem;
+    border-radius: 2px;
+    transition: all 0.2s;
+    cursor: pointer;
+    display: inline-block;
+  }
+
+  .btn-primary {
+    background: var(--accent);
+    color: #fff;
+    border: 1px solid var(--accent);
+  }
+  .btn-primary:hover { background: var(--accent2); border-color: var(--accent2); transform: translateY(-2px); }
+
+  .btn-outline {
+    background: transparent;
+    color: var(--accent2);
+    border: 1px solid var(--border2);
+  }
+  .btn-outline:hover { border-color: var(--accent2); transform: translateY(-2px); }
+
+  .hero-contacts {
+    position: absolute;
+    bottom: 3rem; left: 4rem;
+    display: flex;
+    gap: 1.5rem;
+    opacity: 0;
+    animation: fadeUp 0.7s ease forwards 1s;
+  }
+
+  .hero-contacts a {
+    font-family: var(--mono);
+    font-size: 0.7rem;
+    color: var(--muted);
+    text-decoration: none;
+    letter-spacing: 0.1em;
+    display: flex;
+    align-items: center;
+    gap: 0.4rem;
+    transition: color 0.2s;
+  }
+  .hero-contacts a:hover { color: var(--accent2); }
+
+  section {
+    padding: 6rem 4rem;
+    position: relative;
+  }
+
+  /* FIX 4 : plus de counter, juste le label texte seul */
+  .section-label {
+    font-family: var(--mono);
+    font-size: 0.7rem;
+    color: var(--accent);
+    letter-spacing: 0.25em;
+    text-transform: uppercase;
+    margin-bottom: 0.75rem;
+  }
+
+  h2 {
+    font-family: var(--sans);
+    font-size: clamp(1.8rem, 4vw, 3rem);
+    font-weight: 800;
+    letter-spacing: -0.02em;
+    margin-bottom: 3.5rem;
+    color: var(--text);
+  }
+
+  #about { background: var(--bg2); }
+
+  .about-grid {
+    display: block;
+    max-width: 680px;
+  }
+
+  .about-text p {
+    color: var(--muted);
+    font-size: 1rem;
+    line-height: 1.8;
+    margin-bottom: 1.2rem;
+  }
+
+  .about-text p strong { color: var(--text); font-weight: 600; }
+
+  .about-stats {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 1rem;
+  }
+
+  .stat-card {
+    background: var(--bg3);
+    border: 1px solid var(--border);
+    border-radius: 4px;
+    padding: 1.25rem;
+    transition: border-color 0.2s;
+  }
+  .stat-card:hover { border-color: var(--border2); }
+
+  .stat-num {
+    font-family: var(--mono);
+    font-size: 2rem;
+    font-weight: 700;
+    color: var(--accent2);
+    display: block;
+    line-height: 1;
+    margin-bottom: 0.3rem;
+  }
+  .stat-label {
+    font-size: 0.8rem;
+    color: var(--muted);
+    letter-spacing: 0.05em;
+  }
+
+  #skills { background: var(--bg); }
+
+  .skills-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+    gap: 1.25rem;
+  }
+
+  .skill-card {
+    background: var(--bg2);
+    border: 1px solid var(--border);
+    border-radius: 4px;
+    padding: 1.5rem;
+    transition: border-color 0.25s, transform 0.25s;
+  }
+  .skill-card:hover { border-color: var(--accent); transform: translateY(-4px); }
+
+  .skill-card-title {
+    font-family: var(--mono);
+    font-size: 0.75rem;
+    color: var(--accent);
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    margin-bottom: 1rem;
+    padding-bottom: 0.75rem;
+    border-bottom: 1px solid var(--border);
+  }
+
+  .tags {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+  }
+
+  .tag {
+    font-family: var(--mono);
+    font-size: 0.72rem;
+    color: var(--muted);
+    background: var(--bg3);
+    border: 1px solid var(--border);
+    padding: 0.3rem 0.65rem;
+    border-radius: 2px;
+    transition: all 0.2s;
+  }
+  .tag:hover { color: var(--accent2); border-color: var(--border2); }
+
+  #projects { background: var(--bg2); }
+
+  .projects-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    gap: 1.5rem;
+  }
+
+  .project-card {
+    background: var(--bg3);
+    border: 1px solid var(--border);
+    border-radius: 4px;
+    padding: 2rem;
+    position: relative;
+    overflow: hidden;
+    transition: border-color 0.25s, transform 0.25s;
+  }
+  .project-card::before {
+    content: '';
+    position: absolute;
+    top: 0; left: 0; right: 0;
+    height: 2px;
+    background: linear-gradient(90deg, var(--accent), var(--accent3));
+    transform: scaleX(0);
+    transition: transform 0.3s ease;
+    transform-origin: left;
+  }
+  .project-card:hover { border-color: var(--border2); transform: translateY(-4px); }
+  .project-card:hover::before { transform: scaleX(1); }
+
+  .project-num {
+    font-family: var(--mono);
+    font-size: 0.7rem;
+    color: var(--border2);
+    margin-bottom: 1rem;
+  }
+
+  .project-title {
+    font-size: 1.15rem;
+    font-weight: 600;
+    color: var(--text);
+    margin-bottom: 0.75rem;
+  }
+
+  .project-desc {
+    font-size: 0.88rem;
+    color: var(--muted);
+    line-height: 1.7;
+    margin-bottom: 1.25rem;
+  }
+
+  .project-techs {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.4rem;
+  }
+
+  .tech-tag {
+    font-family: var(--mono);
+    font-size: 0.68rem;
+    color: var(--accent3);
+    background: rgba(56,189,248,0.08);
+    border: 1px solid rgba(56,189,248,0.2);
+    padding: 0.2rem 0.55rem;
+    border-radius: 2px;
+  }
+
+  #experience { background: var(--bg); }
+
+  .timeline {
+    position: relative;
+    padding-left: 2rem;
+  }
+  .timeline::before {
+    content: '';
+    position: absolute;
+    left: 0; top: 0; bottom: 0;
+    width: 1px;
+    background: linear-gradient(to bottom, var(--accent), transparent);
+  }
+
+  .timeline-item {
+    position: relative;
+    margin-bottom: 3rem;
+    padding-left: 1.5rem;
+  }
+  .timeline-item::before {
+    content: '';
+    position: absolute;
+    left: -2.35rem;
+    top: 0.4rem;
+    width: 8px; height: 8px;
+    border-radius: 50%;
+    background: var(--accent);
+    box-shadow: 0 0 12px var(--accent);
+  }
+
+  .timeline-date {
+    font-family: var(--mono);
+    font-size: 0.72rem;
+    color: var(--accent);
+    letter-spacing: 0.1em;
+    margin-bottom: 0.4rem;
+  }
+
+  .timeline-role {
+    font-size: 1.05rem;
+    font-weight: 600;
+    color: var(--text);
+    margin-bottom: 0.2rem;
+  }
+
+  .timeline-org {
+    font-family: var(--mono);
+    font-size: 0.8rem;
+    color: var(--muted);
+    margin-bottom: 0.75rem;
+  }
+
+  .timeline-desc {
+    font-size: 0.88rem;
+    color: var(--muted);
+    line-height: 1.7;
+  }
+
+  .timeline-desc li {
+    margin-bottom: 0.3rem;
+    padding-left: 1rem;
+    position: relative;
+    list-style: none;
+  }
+  .timeline-desc li::before {
+    content: '→';
+    position: absolute;
+    left: 0;
+    color: var(--accent);
+    font-size: 0.75rem;
+  }
+
+  #contact {
+    background: var(--bg2);
+    text-align: center;
+  }
+
+  #contact h2 { margin-bottom: 1rem; }
+
+  .contact-sub {
+    font-family: var(--mono);
+    font-size: 0.9rem;
+    color: var(--muted);
+    margin-bottom: 3rem;
+    max-width: 480px;
+    margin-left: auto;
+    margin-right: auto;
+  }
+
+  .contact-links {
+    display: flex;
+    justify-content: center;
+    gap: 1.5rem;
+    flex-wrap: wrap;
+    margin-bottom: 3rem;
+  }
+
+  .contact-link {
+    display: flex;
+    align-items: center;
+    gap: 0.6rem;
+    font-family: var(--mono);
+    font-size: 0.82rem;
+    color: var(--muted);
+    text-decoration: none;
+    border: 1px solid var(--border);
+    padding: 0.75rem 1.5rem;
+    border-radius: 2px;
+    transition: all 0.2s;
+    letter-spacing: 0.05em;
+  }
+  .contact-link:hover {
+    color: var(--accent2);
+    border-color: var(--border2);
+    transform: translateY(-2px);
+  }
+
+  .contact-link svg { width: 16px; height: 16px; fill: currentColor; }
+
+  .cv-section {
+    margin-top: 2rem;
+    padding-top: 2rem;
+    border-top: 1px solid var(--border);
+  }
+
+  footer {
+    padding: 2rem 4rem;
+    border-top: 1px solid var(--border);
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+  }
+
+  footer p {
+    font-family: var(--mono);
+    font-size: 0.7rem;
+    color: var(--muted);
+    letter-spacing: 0.05em;
+  }
+
+  footer p span { color: var(--accent2); }
+
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(24px); }
+    to   { opacity: 1; transform: translateY(0); }
+  }
+
+  .reveal {
+    opacity: 0;
+    transform: translateY(30px);
+    transition: opacity 0.6s ease, transform 0.6s ease;
+  }
+  .reveal.visible { opacity: 1; transform: translateY(0); }
+
+  ::-webkit-scrollbar { width: 4px; }
+  ::-webkit-scrollbar-track { background: var(--bg); }
+  ::-webkit-scrollbar-thumb { background: var(--accent); border-radius: 2px; }
+
+  @media (max-width: 768px) {
+    nav { padding: 1rem 1.5rem; }
+    nav ul { gap: 1.2rem; }
+    #hero, section { padding-left: 1.5rem; padding-right: 1.5rem; }
+    .hero-contacts { left: 1.5rem; }
+    footer { flex-direction: column; gap: 0.5rem; text-align: center; }
+  }
+
+  .cursor {
+    display: inline-block;
+    width: 3px;
+    height: 1.1em;
+    background: var(--accent);
+    vertical-align: text-bottom;
+    animation: blink 1s step-end infinite;
+    margin-left: 2px;
+  }
+  @keyframes blink { 50% { opacity: 0; } }
+</style>
+</head>
+<body>
+
+<nav>
+  <div class="nav-logo">NB</div>
+  <ul>
+    <li><a href="#about">À propos</a></li>
+    <li><a href="#skills">Compétences</a></li>
+    <li><a href="#projects">Projets</a></li>
+    <li><a href="#experience">Expérience</a></li>
+    <li><a href="#contact">Contact</a></li>
+  </ul>
+</nav>
+
+<section id="hero">
+ 
+  <div class="hero-tag">Étudiante M2</div>
+  <h1>
+    <span class="first">Nesrine</span>
+    <!-- FIX 2 : BENDRISS en couleur pleine, plus d'outline -->
+    <span class="last">Bendriss</span>
+  </h1>
+  <p class="hero-sub">
+    Passionnée par la <strong>sécurité des réseaux</strong> et les systèmes embarqués.<br>
+    CTF player · Organisatrice · Développeuse.
+  </p>
+  <div class="hero-cta">
+    <a href="#projects" class="btn btn-primary">Voir mes projets</a>
+    <a href="#contact" class="btn btn-outline">Me contacter</a>
+  </div>
+
+  <div class="hero-contacts">
+    <a href="mailto:nesrinebnd6@gmail.com">
+      <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m2 7 10 7 10-7"/></svg>
+      nesrinebnd6@gmail.com
+    </a>
+    <a href="https://www.linkedin.com/in/nesrine-bendriss-668b33276/?locale=fr" target="_blank">
+      <svg viewBox="0 0 24 24" width="14" height="14" fill="currentColor"><path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6zM2 9h4v12H2z"/><circle cx="4" cy="4" r="2"/></svg>
+      LinkedIn
+    </a>
+    <a href="https://github.com/BnNesrine" target="_blank">
+      <svg viewBox="0 0 24 24" width="14" height="14" fill="currentColor"><path d="M9 19c-5 1.5-5-2.5-7-3m14 6v-3.87a3.37 3.37 0 0 0-.94-2.61c3.14-.35 6.44-1.54 6.44-7A5.44 5.44 0 0 0 20 4.77 5.07 5.07 0 0 0 19.91 1S18.73.65 16 2.48a13.38 13.38 0 0 0-7 0C6.27.65 5.09 1 5.09 1A5.07 5.07 0 0 0 5 4.77a5.44 5.44 0 0 0-1.5 3.78c0 5.42 3.3 6.61 6.44 7A3.37 3.37 0 0 0 9 18.13V22"/></svg>
+      GitHub
+    </a>
+  </div>
+</section>
+
+<section id="about">
+  <div class="section-label">Qui suis-je?</div>
+  <h2>À propos</h2>
+  <div class="about-grid">
+    <div class="about-text reveal">
+      <p>
+        Étudiante en <strong>Master 2 Réseaux, Mobilité et Systèmes Embarqués</strong> à l'Université Mouloud Mammeri de Tizi-Ouzou, je suis passionnée par la sécurité des réseaux et les technologies embarquées.
+      </p>
+      <p>
+        Membre active du <strong>Club Scientifique Informatique (CSI UMMTO)</strong>, j'y occupe le rôle de cheffe de la commission Réseaux. J'organise des workshops, des conférences en cybersécurité.
+      </p>
+      <p>
+        Curieuse et rigoureuse, j'aime relever des défis techniques variés — que ce soit en CTF, en développement ou en conception de systèmes connectés.
+      </p>
+    </div>
+  </div>
+</section>
+
+<section id="skills">
+  <div class="section-label">Savoir faire</div>
+  <h2>Compétences</h2>
+  <div class="skills-grid">
+    <div class="skill-card reveal">
+      <div class="skill-card-title">Langages</div>
+      <div class="tags">
+        <span class="tag">C</span><span class="tag">Python</span><span class="tag">Java</span>
+        <span class="tag">JavaScript</span><span class="tag">PHP</span><span class="tag">React</span>
+        <span class="tag">HTML/CSS</span><span class="tag">VHDL</span><span class="tag">Assembleur</span>
+        <span class="tag">SQL</span><span class="tag">Bash</span>
+      </div>
+    </div>
+    <div class="skill-card reveal">
+      <div class="skill-card-title">Outils & Plateformes</div>
+      <div class="tags">
+        <span class="tag">MySQL</span><span class="tag">Git/GitHub</span><span class="tag">Docker</span>
+        <span class="tag">VS Code</span><span class="tag">Node.js</span><span class="tag">Firebase</span>
+        <span class="tag">LaTex</span><span class="tag">Figma</span><span class="tag">Canva</span>
+      </div>
+    </div>
+    <div class="skill-card reveal">
+      <div class="skill-card-title">Cybersécurité</div>
+      <div class="tags">
+        <span class="tag">Analyse réseau</span><span class="tag">Tests d'intrusion</span>
+        <span class="tag">SQL Injection</span><span class="tag">XSS</span>
+        <span class="tag">Cryptographie</span><span class="tag">OSINT</span>
+        <span class="tag">Stéganographie</span><span class="tag">Nmap</span>
+        <span class="tag">Wireshark</span><span class="tag">Nessus</span>
+      </div>
+    </div>
+    <div class="skill-card reveal">
+      <div class="skill-card-title">Réseaux & Systèmes</div>
+      <div class="tags">
+        <span class="tag">TCP/IP</span><span class="tag">LAN/WAN</span><span class="tag">VPN</span>
+        <span class="tag">Firewalls</span><span class="tag">Packet Tracer</span>
+        <span class="tag">STM32</span><span class="tag">Arduino</span><span class="tag">ESP32</span>
+        <span class="tag">IoT</span><span class="tag">VMware</span><span class="tag">Linux</span>
+      </div>
+    </div>
+    <div class="skill-card reveal">
+      <div class="skill-card-title">Design & Médias</div>
+      <div class="tags">
+        <span class="tag">Affiches</span><span class="tag">Flyers</span><span class="tag">Posts réseaux</span>
+        <span class="tag">Montage vidéo</span><span class="tag">CapCut</span><span class="tag">Canva</span><span class="tag">Figma</span>
+      </div>
+    </div>
+    <div class="skill-card reveal">
+      <div class="skill-card-title">CTF Platforms</div>
+      <div class="tags">
+        <span class="tag">TryHackMe</span><span class="tag">PicoCTF</span>
+        <span class="tag">Hack The Box</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="projects">
+  <div class="section-label">Réalisations</div>
+  <h2>Projets</h2>
+  <div class="projects-grid">
+    <div class="project-card reveal">
+      <div class="project-num">01</div>
+      <div class="project-title">CyberQuest: CTF Competition</div>
+      <p class="project-desc">Organisation d'une compétition CTF en 3 sessions pour les membres du Club Scientifique Informatique. Conception et création de l'ensemble des challenges cybersécurité.</p>
+      <div class="project-techs">
+        <span class="tech-tag">CTF</span><span class="tech-tag">Cybersécurité</span><span class="tech-tag">Challenges</span>
+      </div>
+    </div>
+    <div class="project-card reveal">
+      <div class="project-num">02</div>
+      <div class="project-title">Smart Home</div>
+      <p class="project-desc">Conception d'un système de maison connectée intégrant des capteurs et modules IoT pour l'automatisation et le contrôle à distance.</p>
+      <div class="project-techs">
+        <span class="tech-tag">IoT</span><span class="tech-tag">Arduino</span><span class="tech-tag">ESP32</span>
+      </div>
+    </div>
+    <div class="project-card reveal">
+      <div class="project-num">03</div>
+      <div class="project-title">Serre Intelligente</div>
+      <p class="project-desc">Système d'automatisation pour serre agricole — gestion des capteurs de température, humidité et arrosage automatique.</p>
+      <div class="project-techs">
+        <span class="tech-tag">IoT</span><span class="tech-tag">Capteurs</span><span class="tech-tag">Automatisation</span>
+      </div>
+    </div>
+    <div class="project-card reveal">
+      <div class="project-num">04</div>
+      <div class="project-title">Escape Game Cybersécurité</div>
+      <p class="project-desc">Application web d'escape game sur le thème de la cybersécurité — 10 missions narratives (phishing, 2FA, ransomware, VPN), dashboard admin et scoring.</p>
+      <div class="project-techs">
+        <span class="tech-tag">React</span><span class="tech-tag">Firebase</span><span class="tech-tag">Cybersécurité</span>
+      </div>
+    </div>
+    <div class="project-card reveal">
+      <div class="project-num">05</div>
+      <div class="project-title">App Web: Produits Apicoles</div>
+      <p class="project-desc">Développement d'une application web de vente de produits apicoles avec gestion du catalogue et interface client.</p>
+      <div class="project-techs">
+        <span class="tech-tag">HTML/CSS</span><span class="tech-tag">JavaScript</span><span class="tech-tag">PHP</span>
+      </div>
+    </div>
+    <div class="project-card reveal">
+      <div class="project-num">06</div>
+      <div class="project-title">Système de Gestion de Parking</div>
+      <p class="project-desc">Conception d'un système embarqué de gestion de places de parking avec détection automatique d'occupation.</p>
+      <div class="project-techs">
+        <span class="tech-tag">STM32</span><span class="tech-tag">Embarqué</span><span class="tech-tag">Capteurs</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="experience">
+  <div class="section-label">Parcours</div>
+  <h2>Expérience & Club</h2>
+  <div class="timeline">
+    <div class="timeline-item reveal">
+      <div class="timeline-date">2025 — présent</div>
+      <div class="timeline-role">Cheffe de la Commission Réseaux</div>
+      <div class="timeline-org">Club Scientifique Informatique (CSI) — UMMTO</div>
+      <ul class="timeline-desc">
+        <li>Organisation et animation d'ateliers et conférences en cybersécurité</li>
+        <li>Workshops sur le monde connecté (IoT)</li>
+        <li>Collaboration inter-clubs et veille technologique</li>
+      </ul>
+    </div>
+    <div class="timeline-item reveal">
+      <div class="timeline-date">2026</div>
+      <div class="timeline-role">Organisatrice CyberQuest CTF</div>
+      <div class="timeline-org">Club Scientifique Informatique (CSI) — UMMTO</div>
+      <ul class="timeline-desc">
+        <li>Conception et création des challenges cybersécurité</li>
+        <li>Organisation sur 3 sessions avec les membres du club</li>
+      </ul>
+    </div>
+    <div class="timeline-item reveal">
+      <div class="timeline-date">2024 — en cours</div>
+      <div class="timeline-role">Master  Réseaux, Mobilité et Systèmes Embarqués</div>
+      <div class="timeline-org">Université Mouloud Mammeri — Tizi-Ouzou</div>
+      <ul class="timeline-desc">
+        <li>Spécialisation en sécurité réseau et systèmes embarqués</li>
+      </ul>
+    </div>
+    <div class="timeline-item reveal">
+      <div class="timeline-date">2021 — 2024</div>
+      <div class="timeline-role">Licence en Systèmes Informatiques</div>
+      <div class="timeline-org">Université Mouloud Mammeri — Tizi-Ouzou</div>
+      <ul class="timeline-desc">
+        <li>Développement web, systèmes embarqués, réseaux</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<section id="contact">
+  <div class="section-label">Me rejoindre</div>
+  <h2>Contact</h2>
+  <p class="contact-sub">Ouverte aux opportunités de stage, projets collaboratifs et échanges tech.</p>
+
+  <div class="contact-links">
+    <a href="mailto:nesrinebnd6@gmail.com" class="contact-link">
+      <svg viewBox="0 0 24 24"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6" fill="none" stroke="currentColor" stroke-width="1.5"/></svg>
+      nesrinebnd6@gmail.com
+    </a>
+    <a href="https://www.linkedin.com/in/nesrine-bendriss-668b33276/?locale=fr" target="_blank" class="contact-link">
+      <svg viewBox="0 0 24 24"><path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6zM2 9h4v12H2z"/><circle cx="4" cy="4" r="2"/></svg>
+      LinkedIn
+    </a>
+    <a href="https://github.com/BnNesrine" target="_blank" class="contact-link">
+      <svg viewBox="0 0 24 24"><path d="M9 19c-5 1.5-5-2.5-7-3m14 6v-3.87a3.37 3.37 0 0 0-.94-2.61c3.14-.35 6.44-1.54 6.44-7A5.44 5.44 0 0 0 20 4.77 5.07 5.07 0 0 0 19.91 1S18.73.65 16 2.48a13.38 13.38 0 0 0-7 0C6.27.65 5.09 1 5.09 1A5.07 5.07 0 0 0 5 4.77a5.44 5.44 0 0 0-1.5 3.78c0 5.42 3.3 6.61 6.44 7A3.37 3.37 0 0 0 9 18.13V22"/></svg>
+      GitHub
+    </a>
+  </div>
+
+  <div class="cv-section">
+    
+     <a href="CV-Nesrine-BENDRISS.pdf" download class="btn btn-outline">Télécharger mon CV (PDF)</a>
+   
+  </div>
+</section>
+
+<footer>
+  <p>© 2026 <span>Nesrine Bendriss</span></p>
+</footer>
+
+<script>
+  const reveals = document.querySelectorAll('.reveal');
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach((entry, i) => {
+      if (entry.isIntersecting) {
+        setTimeout(() => entry.target.classList.add('visible'), i * 80);
+      }
+    });
+  }, { threshold: 0.1 });
+  reveals.forEach(el => observer.observe(el));
+
+  const sections = document.querySelectorAll('section[id]');
+  const navLinks = document.querySelectorAll('nav ul a');
+  window.addEventListener('scroll', () => {
+    let current = '';
+    sections.forEach(s => {
+      if (window.scrollY >= s.offsetTop - 120) current = s.id;
+    });
+    navLinks.forEach(a => {
+      a.style.color = a.getAttribute('href') === '#' + current ? 'var(--accent2)' : '';
+    });
+  });
+</script>
+</body>
+</html>
